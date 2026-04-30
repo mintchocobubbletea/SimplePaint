@@ -47,6 +47,7 @@ namespace SimplePaint
             trbLineWidth.ValueChanged += trbLineWidth_ValueChanged;
 
             btnSaveFile.Click += btnSaveFile_Click;
+            btnOpenFile.Click += btnOpenFile_Click;
         }
 
         private void PicCanvas_MouseDown(object sender, MouseEventArgs e)
@@ -161,6 +162,27 @@ namespace SimplePaint
                     format = ImageFormat.Bmp;
 
                 canvasBitmap.Save(sfd.FileName, format);
+            }
+        }
+
+        private void btnOpenFile_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "Image Files|*.png;*.jpg;*.bmp";
+
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                Image img = Image.FromFile(ofd.FileName);
+
+                // 기존 캔버스를 이미지로 교체
+                canvasBitmap = new Bitmap(img);
+                canvasGraphics = Graphics.FromImage(canvasBitmap);
+
+                picCanvas.Image = canvasBitmap;
+
+                // 캔버스 크기 이미지에 맞춤
+                picCanvas.Width = img.Width;
+                picCanvas.Height = img.Height;
             }
         }
     }
