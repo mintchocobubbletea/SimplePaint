@@ -40,11 +40,13 @@ namespace SimplePaint
             // 색상 콤보박스 이벤트 연결
             cmbColor.SelectedIndexChanged += cmbColor_SelectedIndexChanged;
             cmbColor.SelectedIndex = 0; // 기본값: Black
-                                        
+
             trbLineWidth.Minimum = 1;
             trbLineWidth.Maximum = 10;
             trbLineWidth.Value = 2;
             trbLineWidth.ValueChanged += trbLineWidth_ValueChanged;
+
+            btnSaveFile.Click += btnSaveFile_Click;
         }
 
         private void PicCanvas_MouseDown(object sender, MouseEventArgs e)
@@ -140,6 +142,26 @@ namespace SimplePaint
         private void trbLineWidth_ValueChanged(object sender, EventArgs e)
         {
             currentLineWidth = trbLineWidth.Value;
+        }
+
+        private void btnSaveFile_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog sfd = new SaveFileDialog();
+
+            // 저장 포맷 3개
+            sfd.Filter = "PNG Image|*.png|JPG Image|*.jpg|Bitmap Image|*.bmp";
+
+            if (sfd.ShowDialog() == DialogResult.OK)
+            {
+                ImageFormat format = ImageFormat.Png;
+
+                if (sfd.FileName.EndsWith(".jpg"))
+                    format = ImageFormat.Jpeg;
+                else if (sfd.FileName.EndsWith(".bmp"))
+                    format = ImageFormat.Bmp;
+
+                canvasBitmap.Save(sfd.FileName, format);
+            }
         }
     }
 }
