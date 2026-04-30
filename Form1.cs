@@ -33,6 +33,7 @@ namespace SimplePaint
             picCanvas.MouseUp += PicCanvas_MouseUp;
             // picCanvas가 다시 그려질 때 PicCanvas_Paint 함수를 실행하도록 연결
             picCanvas.Paint += PicCanvas_Paint;
+            picCanvas.SizeMode = PictureBoxSizeMode.Normal;
             // 도형 선택 버튼 이벤트 연결
             btnLine.Click += btnLine_Click;
             btnRectangle.Click += btnRectangle_Click;
@@ -48,24 +49,37 @@ namespace SimplePaint
 
             btnSaveFile.Click += btnSaveFile_Click;
             btnOpenFile.Click += btnOpenFile_Click;
+
+            btnZoomIn.Click += BtnZoomIn_Click;
+            btnZoomOut.Click += BtnZoomOut_Click;
+
         }
 
         private void PicCanvas_MouseDown(object sender, MouseEventArgs e)
         {
             isDrawing = true;
-            startPoint = e.Location;
+            startPoint = new Point(
+                (int)(e.X / zoomFactor),
+                (int)(e.Y / zoomFactor)
+            );
         }
         private void PicCanvas_MouseMove(object sender, MouseEventArgs e)
         {
             if (!isDrawing) return; // 그림 그리기와 상관 없는 마우스 움직임은 무시
-            endPoint = e.Location;
+            endPoint = new Point(
+                (int)(e.X / zoomFactor),
+                (int)(e.Y / zoomFactor)
+            );
             picCanvas.Invalidate();
         }
         private void PicCanvas_MouseUp(object sender, MouseEventArgs e)
         {
             if (!isDrawing) return; // 그림 그리기와 상관 없는 마우스 움직임은 무시
             isDrawing = false;
-            endPoint = e.Location;
+            endPoint = new Point(
+                (int)(e.X / zoomFactor),
+                (int)(e.Y / zoomFactor)
+            );
             using (Pen pen = new Pen(currentColor, currentLineWidth))
             {
                 DrawShape(canvasGraphics, pen, startPoint, endPoint);
@@ -74,12 +88,22 @@ namespace SimplePaint
         }
         private void PicCanvas_Paint(object sender, PaintEventArgs e)
         {
-            if (!isDrawing) return;
-            // 점선 펜 (미리보기용)
-            using (Pen previewPen = new Pen(currentColor, currentLineWidth))
+            if (canvasBitmap == null) return;
+
+            // 확대 적용
+            e.Graphics.ScaleTransform(zoomFactor, zoomFactor);
+
+            // 1️⃣ 항상 이미지 먼저 그리기
+            e.Graphics.DrawImage(canvasBitmap, 0, 0);
+
+            // 2️⃣ 드래그 중이면 미리보기 도형
+            if (isDrawing)
             {
-                previewPen.DashStyle = DashStyle.Dash;
-                DrawShape(e.Graphics, previewPen, startPoint, endPoint);
+                using (Pen pen = new Pen(currentColor, currentLineWidth))
+                {
+                    pen.DashStyle = DashStyle.Dash;
+                    DrawShape(e.Graphics, pen, startPoint, endPoint);
+                }
             }
         }
         private void DrawShape(Graphics g, Pen pen, Point p1, Point p2)
@@ -175,7 +199,7 @@ namespace SimplePaint
                 Image img = Image.FromFile(ofd.FileName);
 
                 // 기존 캔버스를 이미지로 교체
-                canvasBitmap = new Bitmap(img);
+                /*canvasBitmap = new Bitmap(img);
                 canvasGraphics = Graphics.FromImage(canvasBitmap);
 
                 picCanvas.Image = canvasBitmap;
@@ -183,7 +207,40 @@ namespace SimplePaint
                 // 캔버스 크기 이미지에 맞춤
                 picCanvas.Width = img.Width;
                 picCanvas.Height = img.Height;
+                zoomFactor = 1.0f;
+                ApplyZoom();*/
+                canvasBitmap = new Bitmap(img);
+                canvasGraphics = Graphics.FromImage(canvasBitmap);
+
+                zoomFactor = 1.0f;
+                ApplyZoom();
             }
+        }
+        float zoomFactor = 1.0f;
+
+        private void BtnZoomIn_Click(object sender, EventArgs e)
+        {
+            zoomFactor += 0.1f;
+            ApplyZoom();
+        }
+
+        private void BtnZoomOut_Click(object sender, EventArgs e)
+        {
+            zoomFactor -= 0.1f;
+
+            if (zoomFactor < 0.1f)
+                zoomFactor = 0.1f;
+
+            ApplyZoom();
+        }
+        private void ApplyZoom()
+        {
+            if (canvasBitmap == null) return;
+
+            picCanvas.Width = (int)(canvasBitmap.Width * zoomFactor);
+            picCanvas.Height = (int)(canvasBitmap.Height * zoomFactor);
+
+            picCanvas.Invalidate();
         }
     }
 }

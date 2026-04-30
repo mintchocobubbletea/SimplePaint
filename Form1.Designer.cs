@@ -41,11 +41,15 @@
             btnOpenFile = new Button();
             btnSaveFile = new Button();
             picCanvas = new PictureBox();
+            btnZoomIn = new Button();
+            btnZoomOut = new Button();
+            panelCanvas = new Panel();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)trbLineWidth).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picCanvas).BeginInit();
+            panelCanvas.SuspendLayout();
             SuspendLayout();
             // 
             // lblAppName
@@ -146,10 +150,10 @@
             // btnOpenFile
             // 
             btnOpenFile.BackColor = Color.Khaki;
-            btnOpenFile.Font = new Font("맑은 고딕", 18F);
-            btnOpenFile.Location = new Point(570, 91);
+            btnOpenFile.Font = new Font("맑은 고딕", 15F);
+            btnOpenFile.Location = new Point(567, 77);
             btnOpenFile.Name = "btnOpenFile";
-            btnOpenFile.Size = new Size(97, 63);
+            btnOpenFile.Size = new Size(72, 42);
             btnOpenFile.TabIndex = 3;
             btnOpenFile.Text = "열기";
             btnOpenFile.UseVisualStyleBackColor = false;
@@ -158,10 +162,10 @@
             // btnSaveFile
             // 
             btnSaveFile.BackColor = Color.Cyan;
-            btnSaveFile.Font = new Font("맑은 고딕", 18F);
-            btnSaveFile.Location = new Point(673, 91);
+            btnSaveFile.Font = new Font("맑은 고딕", 15F);
+            btnSaveFile.Location = new Point(649, 77);
             btnSaveFile.Name = "btnSaveFile";
-            btnSaveFile.Size = new Size(97, 63);
+            btnSaveFile.Size = new Size(72, 42);
             btnSaveFile.TabIndex = 3;
             btnSaveFile.Text = "저장";
             btnSaveFile.UseVisualStyleBackColor = false;
@@ -171,18 +175,51 @@
             // 
             picCanvas.BackColor = SystemColors.ButtonHighlight;
             picCanvas.BorderStyle = BorderStyle.FixedSingle;
-            picCanvas.Location = new Point(16, 170);
+            picCanvas.Location = new Point(3, 3);
             picCanvas.Name = "picCanvas";
-            picCanvas.Size = new Size(754, 381);
+            picCanvas.Size = new Size(753, 382);
             picCanvas.TabIndex = 4;
             picCanvas.TabStop = false;
+            // 
+            // btnZoomIn
+            // 
+            btnZoomIn.BackColor = Color.MistyRose;
+            btnZoomIn.Font = new Font("맑은 고딕", 15F);
+            btnZoomIn.Location = new Point(567, 120);
+            btnZoomIn.Name = "btnZoomIn";
+            btnZoomIn.Size = new Size(72, 39);
+            btnZoomIn.TabIndex = 5;
+            btnZoomIn.Text = "확대";
+            btnZoomIn.UseVisualStyleBackColor = false;
+            // 
+            // btnZoomOut
+            // 
+            btnZoomOut.BackColor = Color.Chartreuse;
+            btnZoomOut.Font = new Font("맑은 고딕", 15F);
+            btnZoomOut.Location = new Point(649, 120);
+            btnZoomOut.Name = "btnZoomOut";
+            btnZoomOut.Size = new Size(72, 39);
+            btnZoomOut.TabIndex = 5;
+            btnZoomOut.Text = "축소";
+            btnZoomOut.UseVisualStyleBackColor = false;
+            // 
+            // panelCanvas
+            // 
+            panelCanvas.AutoScroll = true;
+            panelCanvas.Controls.Add(picCanvas);
+            panelCanvas.Location = new Point(12, 170);
+            panelCanvas.Name = "panelCanvas";
+            panelCanvas.Size = new Size(759, 388);
+            panelCanvas.TabIndex = 6;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(783, 563);
-            Controls.Add(picCanvas);
+            Controls.Add(panelCanvas);
+            Controls.Add(btnZoomOut);
+            Controls.Add(btnZoomIn);
             Controls.Add(btnSaveFile);
             Controls.Add(btnOpenFile);
             Controls.Add(groupBox3);
@@ -197,6 +234,7 @@
             groupBox3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)trbLineWidth).EndInit();
             ((System.ComponentModel.ISupportInitialize)picCanvas).EndInit();
+            panelCanvas.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -215,5 +253,8 @@
         private Button btnOpenFile;
         private Button btnSaveFile;
         private PictureBox picCanvas;
+        private Button btnZoomIn;
+        private Button btnZoomOut;
+        private Panel panelCanvas;
     }
 }
